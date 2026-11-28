@@ -9,12 +9,14 @@ import { MatIconModule } from '@angular/material/icon'
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BlogCrudComponent } from './components/blog-crud/blog-crud.component'
 import { OverlayModule } from '@angular/cdk/overlay';
+import { StudentCrudComponent } from './components/student-crud/student-crud.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     TodoCrudComponent,
-    BlogCrudComponent
+    BlogCrudComponent,
+    StudentCrudComponent
   ],
   imports: [
     BrowserModule,

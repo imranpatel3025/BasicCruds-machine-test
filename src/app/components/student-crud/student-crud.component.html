@@ -1,0 +1,120 @@
+
+
+    <h1 class="m-0 text-center bg-success p-2">Task 3 Studetn Crud</h1>
+<div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-4">
+           <div class="card">
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="">Enter First Name</label>
+                    <input type="text" class="form-control" #fnameRef>
+                </div>
+                <div class="form-group">
+                    <label for="">Enter Last Name</label>
+                    <input type="text" class="form-control" #lnameRef>
+                </div>
+                <div class="form-group">
+                    <label for="">Enter Your Age</label>
+                    <input type="text" class="form-control" #ageRef>
+                </div>
+                <div class="form-group">
+                    <label for="">Enter Your Email</label>
+                    <input type="text" class="form-control" #emailRef>
+                </div>
+                 <div class="form-group">
+                    <label for="">Enter Your Contact</label>
+                    <input type="text" class="form-control" #contactRef>
+                </div>
+                <div class="form-group">
+                    <label for="">Is Active</label>
+                    <select type="text" class="form-control" #isActiveRef>
+                        <option value="yes">Active</option>
+                        <option value="no">InActive</option>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label for="">Enter Your Nick Name</label>
+                    <input type="text" class="form-control" #nickNameRef>
+                </div>
+                <button
+                    (click)="onAddStd()"
+                    *ngIf="!isInEditMode"
+                 mat-raised-button color="primary" class="btn-block">Add Studetn</button>
+                <button
+                    (click)="onUpdate()"
+                    *ngIf="isInEditMode"
+                 mat-raised-button color="primary" class="btn-block">Update Studetn</button>
+            </div>
+           </div>
+        </div>
+
+        <div class="col-md-8">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Sr.No</th>
+                            <th>Full Name</th>
+                            <th>Age</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Is Active</th>
+                            <th>NickName</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody class="">
+                        <tr *ngFor="let std of studentArr; let i = index">
+                            <td>
+                                {{i + 1}}
+                            </td>
+                            <td>
+                                {{std.fname}} {{std.lname}}
+                            </td>
+                            <td>
+                                {{std.age}}
+                            </td>
+                            <td>
+                                {{std.contact}}
+                            </td>
+                            <td>
+                                {{std.email}}
+                            </td>
+                            <td>
+                                <span class="badge"
+                                    [ngClass]="{
+                                        'badge-success' : std.isactive,
+                                        'badge-danger' : !std.isactive
+                                    }"                                
+                                    >
+                                    {{std.isactive ? 'Active' : 'InActive'}}
+                                </span>
+                            </td>
+                            <td>
+                                {{std.nickname}}
+                            </td>
+                            <td>
+                                <button
+                                    (click)="onEdit(std)"
+                                 mat-mini-fab color="primary">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                
+                            </td>
+                            <td>
+                                <button
+                                    (click)="onRemove(std.id)"
+                                 mat-mini-fab color="warn">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
