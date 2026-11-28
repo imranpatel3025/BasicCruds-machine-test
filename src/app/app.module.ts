@@ -10,13 +10,17 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BlogCrudComponent } from './components/blog-crud/blog-crud.component'
 import { OverlayModule } from '@angular/cdk/overlay';
 import { StudentCrudComponent } from './components/student-crud/student-crud.component';
+import { MovieCrudComponent } from './components/movie-crud/movie-crud.component';
+import { ProductCrudComponent } from './components/product-crud/product-crud.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     TodoCrudComponent,
     BlogCrudComponent,
-    StudentCrudComponent
+    StudentCrudComponent,
+    MovieCrudComponent,
+    ProductCrudComponent
   ],
   imports: [
     BrowserModule,

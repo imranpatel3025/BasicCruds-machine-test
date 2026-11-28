@@ -1,0 +1,121 @@
+
+    <h1 class="bg-info text-center p-4">Task 4 Movie Crud</h1>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-3">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="m-0 text-center font-weight-bold mb-4">
+                        {{isInEditMode ? 'Updated Movie' : 'Add Movie'}}
+                    </h2> <hr>
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="">Movie Name :</label>
+                        <input type="text" class="form-control" #nameRef>
+                    </div>
+                     <div class="form-group col-md-6">
+                        <label for="">Image Url :</label>
+                        <input type="text" class="form-control" #urlRef>
+                    </div>                                   
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="">Movie Genre :</label>
+                        <input type="text" class="form-control" #genreRef>
+                    </div>
+                     <div class="form-group col-md-6">
+                        <label for="">Image Language :</label>
+                        <input type="text" class="form-control" #languageRef>
+                    </div>                                   
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="">Movie Rating :</label>
+                        <select type="text" class="form-control" #ratingRef>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for=""> ReleaseDate :</label>
+                        <input type="date" class="form-control" #releaseDateRef>
+                    </div>                                  
+                  </div>
+
+                  
+                    <div class="form-group">
+                        <label for="">Movie Description :</label>
+                        <textarea type="text" class="form-control" #descriptionRef>
+                            </textarea>
+                    </div>
+                                                       
+              
+
+                  <button 
+                    (click)="onAddMovie()"
+                    *ngIf="!isInEditMode"
+                  mat-raised-button color="primary" class="btn-block">Add Movie</button>
+                  <button 
+                    (click)="onUpdate()"
+                    *ngIf="isInEditMode"
+                  mat-raised-button color="primary" class="btn-block">Update Movie</button>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+      <ng-container *ngIf="moviesArr.length > 0; else noMovie">
+          <div class="col-md-4" *ngFor="let movie of moviesArr">
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between">
+                    <strong>{{movie.movieName}} </strong>
+                    <span class="badge" [ngClass]="{
+                        'badge-success' : movie.rating >= 7,
+                        'badge-warning' : movie.rating < 7 && movie.rating >=4,
+                        'badge-danger' : movie.rating < 4
+                    }">
+                        {{movie.rating}}
+                    </span>
+                </div>
+                <div class="card-body">
+
+                    <figure>
+                        <img [src]="movie.imgUrl" alt="">
+                        <figcaption class="">
+                            <span class="mr-5">{{movie.genre}}</span> <span class="ml-5">{{movie.releaseDate}}</span>
+                           <br> {{movie.description}}
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="card-footer d-flex justify-content-between mt-3">
+                    <button
+                        (click)="onEdit(movie)"
+                     mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                        (click)="onRemove(movie.id)"
+                     mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+      </ng-container>
+
+      <ng-template #noMovie>
+        <p class="text-center bg-primary">No Movies added yet...</p>
+      </ng-template>
+    </div>
+</div>

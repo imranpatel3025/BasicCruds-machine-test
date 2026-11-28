@@ -1,0 +1,86 @@
+
+<h1 class="text-center bg-danger p-3"> Task 5th Product Crud</h1>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="">Product Name</label>
+                        <input type="text" class="form-control" #productNameRef>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Product Url</label>
+                        <input type="text" class="form-control" #productUrlRef>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Product Rating</label>
+                        <select type="text" class="form-control" #productRatingRef>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Is Available</label>
+                        <select type="text" class="form-control" #productStatusRef>
+                            <option value="yes">Available</option>
+                            <option value="no">Not-Available</option>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="">Product Description</label>
+                        <textarea type="text" class="form-control" #productDecRef>
+                            </textarea>
+                    </div>
+
+                    <button
+                        (click)="onAddProduct()"
+                        *ngIf="!isInEditMode"
+                     mat-raised-button color="primary" class="w-100">Add Product</button>
+                    <button
+                        (click)="onUpdate()"
+                        *ngIf="isInEditMode"
+                     mat-raised-button color="primary" class="w-100">Update Product</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3" *ngFor="let product of productArr">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                  <span>  {{product.productName}}</span>
+                  <small> {{product.isAvailable ? 'Available' : 'NotAvailable'}}</small>
+                  <span class="badge" [ngClass]="{
+                    'badge-success' : product.rating > 3,
+                    'badge-warning' : product.rating <=3 && product.rating > 1,
+                    'badge-danger' : product.rating <= 1
+                    
+                  }">
+                    {{product.rating}}
+                  </span>
+                </div>
+                <div class="card-body imgBody"> 
+                    <img [src]="product.imgUrl" alt="">
+                   
+                   <p class="mt-2"> 
+                    {{product.description}}
+                   </p>
+                </div>
+                <div class="card-footer d-flex justify-content-between"> 
+                    <button
+                        (click)="onEdit(product)"
+                     mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                        (click)="onRemove(product.id)"
+                     mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
